@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Central demonstrativa de aplicativos do SISTID.">
+<meta name="theme-color" content="#15392e">
+<title>SISTID · Central de aplicativos</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#182c24;background:#f4f6f3;--green:#234737;--dark:#15382d;--muted:#51645a;--line:#dce5dc;--white:#fff;--accent:#dceabc}
+*{box-sizing:border-box}body{margin:0}button,input,a{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #719a52;outline-offset:4px}a{color:inherit}button:disabled{cursor:default}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}button svg{pointer-events:none}
+.shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}.side{display:flex;flex-direction:column;gap:40px;background:var(--dark);color:#edf5ed;padding:30px 19px 20px;position:sticky;top:0;align-self:start;min-height:100vh}.brand{display:flex;align-items:center;gap:13px;color:white;text-decoration:none;padding:0 10px}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#e0ecbd;color:var(--dark)}.brand b{display:block;font-size:23px;letter-spacing:.055em;line-height:1.1}.brand small{display:block;font-size:13px;color:#b9cdbf;margin-top:4px}.side-title{color:#bbcec1;font-size:13px;letter-spacing:.09em;text-transform:uppercase;padding:0 11px;margin:0 0 11px;font-weight:700}.side-nav{display:grid;gap:6px}.nav-link,.side-foot{display:flex;align-items:center;gap:11px;text-decoration:none;border-radius:10px;padding:12px 11px;color:#e4efe6;font-weight:550;font-size:14px}.nav-link:hover{background:#254b3d}.nav-link[aria-current="page"]{background:#2a5041;color:#f5ffe8;box-shadow:inset 3px 0 #cfe69b}.side-foot{border-top:1px solid #416052;border-radius:0;margin-top:auto;color:#c6d8ca;line-height:1.35;font-weight:400}.side-foot strong{color:#f3f8f0;display:block;font-size:14px;margin-bottom:1px}
+.workspace{min-width:0}.bar{height:75px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:14px}.context{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px;min-width:0}.context strong{color:#243e32}.bar-right{display:flex;align-items:center;gap:15px;white-space:nowrap}.prototype{font-size:13px;font-weight:650;color:#34523b;background:#eaf1e5;border:1px solid #d8e6d2;border-radius:999px;padding:6px 10px}.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e6eee6;color:#254738;font-weight:800;font-size:13px}.main{padding:32px;max-width:1480px;margin:auto}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:227px;border-radius:20px;background:linear-gradient(115deg,#17392e 12%,#204b37 73%,#2f5d44);padding:34px 38px;color:#fff;display:grid;align-content:center}.hero:after{content:"";position:absolute;inset:-50% -22% -65% 45%;z-index:-1;background:repeating-radial-gradient(ellipse at 68% 42%,transparent 0 14px,#c6dfbc38 15px 16px,transparent 17px 26px);transform:rotate(-22deg);mask-image:linear-gradient(110deg,transparent 12%,black 50%)}.hero:before{content:"";position:absolute;z-index:-1;right:9%;top:-25%;width:33%;height:150%;background:radial-gradient(ellipse,#a9c58933,transparent 68%);transform:rotate(-25deg)}.hero-kicker{color:#dceabf;font-size:13px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin-bottom:11px}.hero h1{font-size:clamp(2rem,4.2vw,3.55rem);line-height:1.05;letter-spacing:-.055em;margin:0 0 13px}.hero p{margin:0;color:#d8e8df;max-width:44ch;line-height:1.55;font-size:16px}
+.section{margin-top:32px}.section-top{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:17px}.section-top h2{font-size:1.5rem;letter-spacing:-.035em;margin:0 0 4px}.section-top p{font-size:14px;margin:0;color:var(--muted)}.search{min-width:0;position:relative;display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:white;border-radius:10px;padding:0 12px;color:#496054;width:min(100%,290px);height:44px}.search input{border:0;outline:0;background:transparent;min-width:0;width:100%;color:#17372a;font-size:14px}.search:focus-within{border-color:#729a75;box-shadow:0 0 0 2px #719a5222}.search input:focus-visible{outline:none}.search kbd{background:#f3f6f2;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:13px;min-width:20px;text-align:center}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.filter{border:1px solid var(--line);background:transparent;color:#41564a;border-radius:999px;padding:7px 13px;font-size:14px}.filter[aria-pressed=true]{background:#e1ebdc;border-color:#c9dcc2;color:#24432e;font-weight:700}.filter:hover{border-color:#769779}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{position:relative;min-width:0;border:1px solid var(--line);border-radius:14px;background:white;transition:box-shadow .17s,border-color .17s,transform .17s}.card:hover{border-color:#a4b9a4;box-shadow:0 8px 24px #263f2e12;transform:translateY(-2px)}.open-card{display:flex;flex-direction:column;align-items:start;text-align:left;gap:0;border:0;border-radius:inherit;width:100%;height:100%;padding:17px;min-height:171px;background:none;color:inherit}.app-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--tint);color:var(--tone)}.star{position:absolute;right:11px;top:11px;display:grid;place-items:center;width:36px;height:36px;min-height:36px;border:0;border-radius:9px;background:white;color:#56695b}.star[aria-pressed=true]{color:#7a5614}.star[aria-pressed=true] svg{fill:#ecd18c}.star:hover{background:#f0f4ee}.app-title{font-size:18px;line-height:1.22;letter-spacing:-.022em;margin:11px 0 5px;font-weight:780}.app-desc{font-size:14px;line-height:1.45;color:var(--muted);margin:0}.empty{padding:34px;border:1px dashed #b7c9b8;border-radius:12px;color:var(--muted);grid-column:1/-1;margin:0;background:#fbfcfa}
+.back,.primary{font-size:14px;font-weight:680;border-radius:9px;padding:10px 13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}.back{border:1px solid var(--line);background:#fff;color:#244638;margin-bottom:16px}.back:hover{background:#f2f6f0}.primary{background:var(--green);color:white;border:1px solid var(--green)}.primary:hover{background:#183c2e}.detail-head{padding:26px 28px;border-radius:16px;background:white;border:1px solid var(--line)}.detail-head h1{margin:11px 0 5px;letter-spacing:-.04em;font-size:clamp(2rem,4vw,2.8rem)}.detail-head p{color:var(--muted);margin:0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:17px 0}.metric{padding:19px;background:white;border:1px solid var(--line);border-radius:12px}.metric span{color:var(--muted);font-size:14px}.metric strong{display:block;font-size:1.65rem;margin-top:5px}.records{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.records-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px}.records h2{font-size:1.15rem;margin:0}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:470px}th,td{padding:12px 18px;border-top:1px solid var(--line);font-size:14px}thead th{background:#eef4ec;color:#354e40}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#e9f1e4;color:#35503c;font-size:13px;font-weight:640}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1120px){.shell{grid-template-columns:205px minmax(0,1fr)}.main,.bar{padding-inline:24px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.shell{display:block}.side{min-height:0;position:static;gap:15px;padding:15px 16px 10px}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand b{font-size:20px}.brand small,.side-title,.side-foot{display:none}.side-nav{display:flex;flex-wrap:wrap;gap:4px}.nav-link{padding:9px 10px}.bar{height:auto;min-height:56px;padding:10px 16px}.bar-right{gap:8px}.avatar{display:none}.main{padding:18px 16px 30px}.hero{padding:24px;min-height:180px}.section{margin-top:23px}.section-top{align-items:stretch;flex-direction:column}.search{width:100%}.metrics{gap:7px}.metric{padding:11px}.metric strong{font-size:1.2rem}.detail-head{padding:18px}.filters{margin-bottom:12px}}
+@media(max-width:405px){.grid{grid-template-columns:1fr}.open-card{min-height:143px}.context{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#central" aria-label="SISTID, início">
+      <span id="brand-icon" class="brand-mark"></span><span><b>SISTID</b><small>Portal integrado</small></span>
+    </a>
+    <div>
+      <p class="side-title">Navegação</p>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <a class="nav-link" id="nav-central" href="#central"><span data-icon="grid"></span> Aplicativos</a>
+        <a class="nav-link" id="nav-favoritos" href="#favoritos"><span data-icon="star"></span> Favoritos</a>
+      </nav>
+    </div>
+    <div class="side-foot"><span data-icon="shield"></span><span><strong>Ambiente de demonstração</strong>Dados fictícios</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="bar">
+      <div class="context"><strong>SISTID</strong><span aria-hidden="true">/</span><span id="context">Aplicativos</span></div>
+      <div class="bar-right"><span class="prototype">Protótipo</span><span class="avatar" aria-label="Perfil Demonstração">DE</span></div>
+    </header>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+<script>
+'use strict';
+const icons = {
+  brand:'<path d="M3 17c5-1 6-7 10-10m-4 11c4-1 7-5 11-6M3 12c2-4 6-7 10-7 3 0 5 1 7 3M5 20c5 1 11-1 15-5M4 11c4-2 8-1 10 2"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  star:'<path d="m12 3 2.8 5.7 6.3.9-4.5 4.5 1 6.3-5.6-3-5.6 3 1-6.3L3 9.6l6.2-.9z"/>',
+  shield:'<path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+  training:'<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c4 3 8 3 12 0v-5m4-2v7"/>',
+  people:'<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-16a3 3 0 1 1 0 6m5 10v-2a4 4 0 0 0-4-4"/>',
+  chart:'<path d="M4 4v16h16M8 15v-3m5 3V8m5 7V5"/>',
+  file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+  wallet:'<path d="M20 8V5H6a3 3 0 0 0 0 6h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V8m19 6h-5a1.5 1.5 0 0 0 0 3h5"/>',
+  building:'<path d="M3 9h18L12 3 3 9zm2 3v6m5-6v6m4-6v6m5-6v6M3 21h18"/>',
+  folder:'<path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2h7v2"/>',
+  map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/>',
+  home:'<path d="m3 11 9-8 9 8M5 10v10h14V10m-9 10v-5h4v5"/>',
+  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>'
+};
+const icon = (name,size=22) => '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
+const apps = [
+  {id:'formacao',name:'Formação',category:'Atendimento e formação',icon:'training',color:['#e6efe0','#35543b'],desc:'Cursos, turmas, frequência e certificados.',metrics:[['Cursos de exemplo','3'],['Turmas abertas','2'],['Certificados de exemplo','8']],labels:['Curso','Turma','Situação'],rows:[['Introdução ao SISTID','Turma A','Em andamento'],['Formação de agentes','Turma B','Inscrições abertas'],['Uso de indicadores','Turma C','Concluída']]},
+  {id:'cras',name:'CRAS',category:'Atendimento e formação',icon:'people',color:['#e4efee','#315f61'],desc:'Agenda e acompanhamento de atendimentos socioassistenciais.',metrics:[['Atendimentos de exemplo','12'],['Agendados','5'],['Encaminhamentos','3']],labels:['Protocolo fictício','Atividade','Situação'],rows:[['ATD-001','Acolhimento inicial','Agendado'],['ATD-002','Acompanhamento familiar','Em andamento'],['ATD-003','Encaminhamento à rede','Pendente']]},
+  {id:'indicadores',name:'Indicadores',category:'Monitoramento',icon:'chart',color:['#edf1d9','#536022'],desc:'Metas, séries e acompanhamento por período.',metrics:[['Indicadores de exemplo','3'],['Meta alcançada','1'],['Em acompanhamento','2']],labels:['Indicador','Resultado de exemplo','Situação'],rows:[['Participação em formações','72%','Em acompanhamento'],['Demandas respondidas','84%','Meta alcançada'],['Registros validados','61%','Em acompanhamento']]},
+  {id:'relatorios',name:'Relatórios',category:'Monitoramento',icon:'file',color:['#e9ebf5','#4b5177'],desc:'Consultas e resumos por área e período.',metrics:[['Relatórios de exemplo','3'],['Disponíveis','2'],['Em preparação','1']],labels:['Relatório','Recorte','Situação'],rows:[['Acompanhamento territorial','Mensal','Disponível'],['Atividades de formação','Trimestral','Disponível'],['Síntese de atendimentos','Mensal','Em preparação']]},
+  {id:'financeiro',name:'Financeiro',category:'Gestão',icon:'wallet',color:['#f4ecd9','#765522'],desc:'Orçamento, despesas e prestação de contas.',metrics:[['Orçamento fictício','R$ 50.000'],['Despesas registradas','R$ 18.400'],['Saldo de exemplo','R$ 31.600']],labels:['Lançamento fictício','Valor','Situação'],rows:[['Materiais de formação','R$ 4.200','Registrado'],['Logística de campo','R$ 9.800','Registrado'],['Apoio técnico','R$ 4.400','Registrado']]},
+  {id:'governanca',name:'Governança',category:'Gestão',icon:'building',color:['#e8efe4','#426244'],desc:'Instituições, comunidades, perfis e permissões.',metrics:[['Instituições de exemplo','2'],['Comunidades de exemplo','3'],['Revisões de perfil','1']],labels:['Registro fictício','Tipo','Situação'],rows:[['Equipe gestora','Instituição','Ativa'],['Comunidade A','Comunidade','Em revisão'],['Agente de campo','Perfil','Ativo']]},
+  {id:'repositorio',name:'Repositório',category:'Gestão',icon:'folder',color:['#f1e8de','#754f3a'],desc:'Documentos, metadados e histórico de versões.',metrics:[['Documentos de exemplo','3'],['Acesso interno','2'],['Acesso público','1']],labels:['Documento fictício','Versão','Acesso'],rows:[['Guia de implementação','v1.2','Interno'],['Ficha de coleta','v2.0','Interno'],['Material de orientação','v1.0','Público']]},
+  {id:'territorio',name:'Base territorial',category:'Monitoramento',icon:'map',color:['#e1ede7','#36604e'],desc:'Mapas ilustrativos, observações e registros de campo.',metrics:[['Áreas ilustrativas','3'],['Registros de exemplo','2'],['Em verificação','1']],labels:['Área fictícia','Registro','Situação'],rows:[['Área A','Observação de campo','Registrado'],['Área B','Alerta ilustrativo','Em verificação'],['Área C','Anotação participativa','Registrado']]}
+];
+const categories = ['Todos','Atendimento e formação','Monitoramento','Gestão'];
+const main = document.getElementById('main');
+const context = document.getElementById('context');
+const starKey = 'sistid-central-favoritos-v1';
+let favorites = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(starKey) || '[]');
+  if (Array.isArray(saved)) favorites = new Set(saved.filter(id => apps.some(app => app.id === id)));
+} catch {}
+let category = 'Todos';
+let query = '';
+let returnPage = 'central';
+const normalize = value => value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const findApps = (onlyFavorites, currentCategory, term) => apps.filter(app =>
+  (!onlyFavorites || favorites.has(app.id)) &&
+  (currentCategory === 'Todos' || app.category === currentCategory) &&
+  normalize([app.name,app.category,app.desc].join(' ')).includes(normalize(term.trim()))
+);
+function setFavorite(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  try { localStorage.setItem(starKey, JSON.stringify([...favorites])); } catch {}
+}
+function renderCards(favoritePage) {
+  const items = findApps(favoritePage,category,query);
+  document.getElementById('app-count').textContent = items.length === 1 ? '1 aplicativo' : items.length+' aplicativos';
+  document.getElementById('cards').innerHTML = items.map(app => {
+    const star = favorites.has(app.id);
+    return '<article class="card" style="--tint:'+app.color[0]+';--tone:'+app.color[1]+'"><button class="open-card" type="button" data-app="'+app.id+'" aria-label="Abrir '+app.name+'"><span class="app-icon">'+icon(app.icon)+'</span><span class="app-title">'+app.name+'</span><span class="app-desc">'+app.desc+'</span></button><button class="star" type="button" data-star="'+app.id+'" aria-label="'+(star?'Remover ':'Favoritar ')+app.name+(star?' dos favoritos':'')+'" aria-pressed="'+star+'">'+icon('star',18)+'</button></article>';
+  }).join('') || '<p class="empty">'+(favoritePage && !favorites.size ? 'Use a estrela de um aplicativo para adicioná-lo aos favoritos.' : 'Nenhum aplicativo encontrado. Experimente outra busca ou categoria.')+'</p>';
+}
+function renderHome(favoritePage) {
+  const title = favoritePage?'Favoritos':'Central de aplicativos';
+  main.innerHTML = '<section class="hero"><div class="hero-kicker">Inteligência socioterritorial</div><h1 tabindex="-1">'+title+'</h1><p>'+(favoritePage?'Encontre os aplicativos que você marcou para acesso rápido.':'Acesse os aplicativos de atendimento, formação, gestão e monitoramento do SISTID.')+'</p></section><section class="section" aria-labelledby="apps-heading"><div class="section-top"><div><h2 id="apps-heading">'+(favoritePage?'Seus aplicativos':'Aplicativos')+'</h2><p id="app-count" role="status"></p></div><label class="search">'+icon('search',18)+'<span class="sr-only">Buscar aplicativo</span><input type="search" id="search" placeholder="Buscar aplicativo" autocomplete="off"><kbd aria-hidden="true">/</kbd></label></div><div class="filters" aria-label="Categorias">'+categories.map(c=>'<button class="filter" type="button" data-category="'+c+'" aria-pressed="'+(c===category)+'">'+c+'</button>').join('')+'</div><div class="grid" id="cards"></div></section>';
+  document.getElementById('search').value = query;
+  renderCards(favoritePage);
+}
+function renderDetail(app) {
+  main.innerHTML = '<a class="back" href="#'+returnPage+'">'+icon('home',17)+' '+(returnPage==='favoritos'?'Voltar aos favoritos':'Voltar aos aplicativos')+'</a><div class="detail-head" style="--tint:'+app.color[0]+';--tone:'+app.color[1]+'"><span class="app-icon">'+icon(app.icon)+'</span><h1 tabindex="-1">'+app.name+'</h1><p>'+app.desc+(app.id==='cras'?' Centro de Referência de Assistência Social.':'')+'</p></div><div class="metrics">'+app.metrics.map(([label,value])=>'<div class="metric"><span>'+label+'</span><strong>'+value+'</strong></div>').join('')+'</div><section class="records" aria-labelledby="records-heading"><div class="records-head"><h2 id="records-heading">Registros de demonstração</h2>'+(app.id==='relatorios'?'<button class="primary" type="button" id="export">'+icon('download',17)+' Baixar exemplos em CSV</button>':'')+'</div><div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de registros"><table><thead><tr>'+app.labels.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+app.rows.map(row=>'<tr><th scope="row">'+row[0]+'</th><td>'+row[1]+'</td><td><span class="tag">'+row[2]+'</span></td></tr>').join('')+'</tbody></table></div></section>';
+}
+function route(focus = false) {
+  const id = location.hash.slice(1);
+  const app = apps.find(item => item.id === id);
+  const favoritePage = id === 'favoritos';
+  const navPage = favoritePage ? 'favoritos' : app ? returnPage : 'central';
+  for (const page of ['central','favoritos']) {
+    const link = document.getElementById('nav-'+page);
+    if (app || navPage !== page) link.removeAttribute('aria-current');
+    else link.setAttribute('aria-current','page');
+  }
+  context.textContent = app ? app.name : favoritePage ? 'Favoritos' : 'Aplicativos';
+  document.title = 'SISTID · '+(app?.name || (favoritePage?'Favoritos':'Central de aplicativos'));
+  if (app) renderDetail(app);
+  else renderHome(favoritePage);
+  if (focus) main.querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+main.addEventListener('click', event => {
+  const trigger = event.target.closest('button');
+  if (!trigger) return;
+  if (trigger.dataset.app) {
+    returnPage = location.hash === '#favoritos' ? 'favoritos' : 'central';
+    location.hash = trigger.dataset.app;
+  }
+  if (trigger.dataset.star) {
+    const id = trigger.dataset.star;
+    setFavorite(id);
+    renderCards(location.hash === '#favoritos');
+    (main.querySelector('[data-star="'+id+'"]') || main.querySelector('[data-star]') || document.getElementById('search')).focus();
+  }
+  if (trigger.dataset.category) {
+    category = trigger.dataset.category;
+    main.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed',String(button===trigger)));
+    renderCards(location.hash === '#favoritos');
+  }
+  if (trigger.id === 'export') {
+    const reports = apps.find(app => app.id === 'relatorios');
+    const data = [reports.labels,...reports.rows].map(row => row.map(value => '"'+value.replaceAll('"','""')+'"').join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'relatorios-demonstracao-sistid.csv';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  }
+});
+main.addEventListener('input', event => {
+  if (event.target.id === 'search') {
+    query = event.target.value;
+    renderCards(location.hash === '#favoritos');
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.target.closest('input,textarea,[contenteditable]')) {
+    const search = document.getElementById('search');
+    if (search) { event.preventDefault(); search.focus(); }
+  }
+});
+document.querySelector('.side').addEventListener('click', event => {
+  if (!event.target.closest('a')) return;
+  category = 'Todos';
+  query = '';
+  if (location.hash === event.target.closest('a').hash) route(true);
+});
+document.getElementById('brand-icon').innerHTML = icon('brand',27);
+document.querySelectorAll('[data-icon]').forEach(element => {element.innerHTML = icon(element.dataset.icon,18);});
+window.addEventListener('hashchange',()=>route(true));
+route();
+</script>
+</body>
+</html>
